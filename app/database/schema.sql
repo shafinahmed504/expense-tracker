@@ -6,6 +6,14 @@ create table if not exists users (
     created_at timestamp default current_timestamp
 );
 
+alter table users
+alter column role set default 'user';
+
+update users
+set role = 'user'
+where role = 'learner';
+
+
 create table if not exists categories(
     id serial primary key,
     user_id integer not null references users(id) on delete cascade,

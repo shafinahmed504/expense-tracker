@@ -44,12 +44,13 @@ def login(data):
         ):return None
 
         token=jwt.encode(
-            {
-                "sub":user[0],
-                "exp":datetime.now(timezone.utc)+timedelta(minutes=30),
-            },
-            secret_key,
-            algorithm=algorithm
+      {
+    "sub": str(user[0]),
+    "role": user[5],  # must be the role column, a string
+    "exp": datetime.now(timezone.utc) + timedelta(minutes=30),
+    },
+        secret_key,
+        algorithm=algorithm
 
 
         )
