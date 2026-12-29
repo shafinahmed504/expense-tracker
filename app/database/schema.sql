@@ -33,7 +33,6 @@ create table if not exists budgets(
     created_at timestamp default current_timestamp,
     unique(user_id,category_id,month),
     foreign key (user_id,category_id) references categories (user_id,id) on delete cascade
-
 );
 
 
