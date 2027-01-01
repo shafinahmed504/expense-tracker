@@ -21,7 +21,6 @@ create table if not exists categories(
     created_at timestamp default current_timestamp,
     unique(user_id,id)
 
-    
 );
 
 create table if not exists budgets(
